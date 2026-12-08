@@ -354,7 +354,7 @@ func (l *lockInfo) String() string {
 }
 
 func newLockInfo(req statestore.LockStateRequest) lockInfo {
-	rngSource := rand.New(rand.NewSource(time.Now().UnixNano()))
+	rngSource := rand.New(rand.NewSource(time.Now().UnixNano())) //nolint:gosec // Weak RNG OK for tests
 	buf := make([]byte, 16)
 	rngSource.Read(buf)
 

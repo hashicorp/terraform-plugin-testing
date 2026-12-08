@@ -1,8 +1,4 @@
-# Generate copywrite headers
-generate:
-	cd tools; go generate ./...
-
-# Run this if working on the website locally to run in watch mode.
+# Default: run this if working on the website locally to run in watch mode.
 .PHONY: website
 website:
 	$(MAKE) -C website website
@@ -16,3 +12,18 @@ website/local:
 .PHONY: website/build-local
 website/build-local:
 	$(MAKE) -C website website/build-local
+
+lint:
+	golangci-lint run
+
+fmt:
+	gofmt -s -w -e .
+
+test:
+	go test -v -cover -timeout=120s -parallel=4 ./...
+
+# Generate copywrite headers
+generate:
+	cd tools; go generate ./...
+
+.PHONY: lint fmt test website website/local website/build-local
