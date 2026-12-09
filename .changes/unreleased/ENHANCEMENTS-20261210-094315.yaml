@@ -1,0 +1,5 @@
+kind: ENHANCEMENTS
+body: 'tfversion: Added `Version1_16_0`, `Version1_17_0`, and `Version1_18_0` for Terraform CLI 1.16.0, 1.17.0, and 1.18.0.'
+time: 2026-12-10T09:43:15.094769872+11:00
+custom:
+    Issue: "685"
