@@ -25,7 +25,7 @@ import (
 
 // RandInt generates a random integer
 func RandInt() int {
-	return rand.Int()
+	return rand.Int() //nolint:gosec // Weak RNG OK for tests
 }
 
 // RandomWithPrefix is used to generate a unique name with a prefix, for
@@ -36,7 +36,7 @@ func RandomWithPrefix(name string) string {
 
 // RandIntRange returns a random integer between minInt (inclusive) and maxInt (exclusive)
 func RandIntRange(minInt int, maxInt int) int {
-	return rand.Intn(maxInt-minInt) + minInt
+	return rand.Intn(maxInt-minInt) + minInt //nolint:gosec // Weak RNG OK for tests
 }
 
 // RandString generates a random alphanumeric string of the length specified
@@ -165,7 +165,7 @@ func RandIpAddress(s string) (string, error) {
 }
 
 func genPrivateKey() (*rsa.PrivateKey, string, error) {
-	privateKey, err := rsa.GenerateKey(crand.Reader, 1024)
+	privateKey, err := rsa.GenerateKey(crand.Reader, 1024) //nolint:gosec // 1024 bit key OK for tests
 	if err != nil {
 		return nil, "", err
 	}
