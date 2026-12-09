@@ -43,4 +43,6 @@ var (
 	Version1_14_0 *version.Version = version.Must(version.NewVersion("1.14.0"))
 	Version1_15_0 *version.Version = version.Must(version.NewVersion("1.15.0"))
 	Version1_16_0 *version.Version = version.Must(version.NewVersion("1.16.0"))
+	Version1_17_0 *version.Version = version.Must(version.NewVersion("1.17.0"))
+	Version1_18_0 *version.Version = version.Must(version.NewVersion("1.18.0"))
 )
