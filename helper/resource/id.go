@@ -14,7 +14,7 @@ import (
 // the UniqueId function.
 //
 // Deprecated: Copy this value to the provider codebase or use
-// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.UniquePrefix.
+// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.UniqueIdPrefix.
 const UniqueIdPrefix = `terraform-`
 
 // idCounter is a monotonic counter for generating ordered unique ids.
@@ -24,7 +24,7 @@ var idCounter uint32
 // Helper for a resource to generate a unique identifier w/ default prefix
 //
 // Deprecated: Copy this function to the provider codebase or use
-// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.Unique.
+// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.UniqueId.
 func UniqueId() string {
 	return PrefixedUniqueId(UniqueIdPrefix)
 }
@@ -34,7 +34,7 @@ func UniqueId() string {
 // ensure prefixes are the correct length for the target field.
 //
 // Deprecated: Copy this value to the provider codebase or use
-// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.UniqueSuffixLength.
+// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.UniqueIDSuffixLength.
 const UniqueIDSuffixLength = 26
 
 // Helper for a resource to generate a unique identifier w/ given prefix
@@ -48,7 +48,7 @@ const UniqueIDSuffixLength = 26
 // than 4 billion IDs.
 //
 // Deprecated: Copy this function to the provider codebase or use
-// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.PrefixedUnique.
+// github.com/hashicorp/terraform-plugin-sdk/v2/helper/id.PrefixedUniqueId.
 func PrefixedUniqueId(prefix string) string {
 	// Be precise to 4 digits of fractional seconds, but remove the dot before the
 	// fractional seconds.
